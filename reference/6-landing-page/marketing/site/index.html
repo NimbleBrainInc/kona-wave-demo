@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kona Wave Coffee — Rooted in Kona</title>
+<meta name="description" content="Family-owned, single-estate Kona coffee from the slopes of Hualalai volcano. Small-batch roasted in Holualoa, Hawaii.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & VARIABLES ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --volcanic-dark: #3C2415;
+  --kona-earth: #5B3A29;
+  --saddle-brown: #8B4513;
+  --ocean-blue: #2B5F83;
+  --golden-steam: #C4956A;
+  --cream: #FAF6F1;
+  --cream-deep: #F3EDE4;
+  --lava-rock: #1A1A1A;
+  --stone: #6B6B6B;
+  --white: #FFFFFF;
+
+  --font-heading: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--lava-rock);
+  background: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== NOISE TEXTURE OVERLAY ========== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+p { font-size: clamp(1rem, 1.1vw, 1.15rem); }
+
+/* ========== UTILITY ========== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ========== SCROLL REVEAL ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========== WAVE SVG DIVIDERS ========== */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -1px;
+}
+
+/* ========== NAVIGATION ========== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(250, 246, 241, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 20px rgba(60, 36, 21, 0.08);
+  padding: 0.6rem 0;
+}
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav .nav-logo svg { height: 42px; width: auto; transition: height 0.4s ease; }
+nav.scrolled .nav-logo svg { height: 34px; }
+nav .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+nav .nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--volcanic-dark);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  position: relative;
+}
+nav .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--golden-steam);
+  transition: width 0.3s var(--ease-out-expo);
+}
+nav .nav-links a:hover { color: var(--saddle-brown); }
+nav .nav-links a:hover::after { width: 100%; }
+nav .nav-cta {
+  background: var(--volcanic-dark);
+  color: var(--cream) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 4px;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.08em;
+  transition: background 0.3s ease, transform 0.2s ease !important;
+}
+nav .nav-cta::after { display: none !important; }
+nav .nav-cta:hover { background: var(--kona-earth); transform: translateY(-1px); }
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--volcanic-dark);
+  margin: 5px 0;
+  transition: all 0.3s ease;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--volcanic-dark);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/images/nathan-dumlao-zUNs99PGDg0-unsplash.jpg');
+  background-size: cover;
+  background-position: center 40%;
+  filter: brightness(0.35) saturate(0.8);
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+.hero.loaded .hero-bg { transform: scale(1); }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(60, 36, 21, 0.3) 0%,
+    rgba(60, 36, 21, 0.1) 40%,
+    rgba(60, 36, 21, 0.5) 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+}
+.hero-logo {
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeIn 1.2s var(--ease-out-expo) 0.3s forwards;
+}
+.hero-logo svg { height: 80px; width: auto; }
+.hero h1 {
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeIn 1.2s var(--ease-out-expo) 0.6s forwards;
+}
+.hero-tagline {
+  font-family: var(--font-heading);
+  color: var(--golden-steam);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeIn 1.2s var(--ease-out-expo) 0.8s forwards;
+}
+.hero p {
+  color: rgba(250, 246, 241, 0.85);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  max-width: 540px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeIn 1.2s var(--ease-out-expo) 1s forwards;
+}
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeIn 1.2s var(--ease-out-expo) 1.2s forwards;
+}
+.btn {
+  display: inline-block;
+  padding: 1rem 2.4rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: var(--golden-steam);
+  color: var(--volcanic-dark);
+}
+.btn-primary:hover {
+  background: #d4a57a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196, 149, 106, 0.3);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px solid rgba(250, 246, 241, 0.4);
+}
+.btn-outline:hover {
+  border-color: var(--golden-steam);
+  color: var(--golden-steam);
+  transform: translateY(-2px);
+}
+
+@keyframes heroFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: heroFadeIn 1s var(--ease-out-expo) 2s forwards;
+}
+.scroll-hint span {
+  display: block;
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--golden-steam), transparent);
+  margin: 0 auto;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.3); }
+}
+
+/* ========== SECTION SPACING ========== */
+section { padding: clamp(4rem, 8vw, 8rem) 0; }
+
+/* ========== STORY SECTION ========== */
+.story {
+  background: var(--cream);
+  position: relative;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.story-image {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+.story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+.story-image:hover img { transform: scale(1.03); }
+.story-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(196, 149, 106, 0.2);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.story-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--golden-steam);
+  margin-bottom: 1rem;
+}
+.story-text h2 {
+  color: var(--volcanic-dark);
+  margin-bottom: 1.5rem;
+}
+.story-text p {
+  color: var(--stone);
+  margin-bottom: 1.2rem;
+  line-height: 1.85;
+}
+.story-text p:last-of-type { margin-bottom: 0; }
+.story-highlight {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(196, 149, 106, 0.08), rgba(91, 58, 41, 0.05));
+  border-left: 3px solid var(--golden-steam);
+  border-radius: 0 8px 8px 0;
+}
+.story-highlight p {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--kona-earth);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ========== COFFEE SECTION ========== */
+.coffees {
+  background: var(--volcanic-dark);
+  position: relative;
+  overflow: hidden;
+}
+.coffees::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(91, 58, 41, 0.4) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(43, 95, 131, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+.coffees .section-header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 5vw, 4rem);
+  position: relative;
+  z-index: 1;
+}
+.coffees .story-label { color: var(--golden-steam); }
+.coffees h2 { color: var(--cream); }
+.coffees .section-subtitle {
+  color: rgba(250, 246, 241, 0.6);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 1rem auto 0;
+}
+
+.coffee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.coffee-card {
+  background: rgba(250, 246, 241, 0.04);
+  border: 1px solid rgba(196, 149, 106, 0.12);
+  border-radius: 12px;
+  padding: 2rem 1.8rem;
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+.coffee-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--golden-steam);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.coffee-card:hover {
+  background: rgba(250, 246, 241, 0.07);
+  border-color: rgba(196, 149, 106, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+.coffee-card:hover::before { opacity: 1; }
+.coffee-card-roast {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--golden-steam);
+  margin-bottom: 0.8rem;
+}
+.coffee-card h3 {
+  color: var(--cream);
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+}
+.coffee-card-notes {
+  color: rgba(250, 246, 241, 0.55);
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+.coffee-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(196, 149, 106, 0.1);
+}
+.coffee-card-price {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+.coffee-card-size {
+  color: rgba(250, 246, 241, 0.4);
+  font-size: 0.85rem;
+}
+
+/* Honaunau special treatment */
+.coffee-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 0;
+  background: linear-gradient(135deg, rgba(196, 149, 106, 0.08), rgba(43, 95, 131, 0.08));
+  border-color: var(--golden-steam);
+  overflow: hidden;
+}
+.coffee-card.featured::before {
+  opacity: 1;
+  height: 100%;
+  width: 4px;
+  right: auto;
+  background: linear-gradient(to bottom, var(--golden-steam), var(--ocean-blue));
+}
+.coffee-card.featured:hover { transform: none; }
+.featured-image {
+  height: 100%;
+  min-height: 340px;
+  background-image: url('../../assets/images/clay-banks-_wkd7XBRfU4-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.featured-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 60%, var(--volcanic-dark) 100%);
+  opacity: 0.5;
+}
+.featured-content {
+  padding: 3rem 3rem 3rem 0;
+}
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(196, 149, 106, 0.15);
+  border: 1px solid var(--golden-steam);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--golden-steam);
+}
+.featured-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--golden-steam);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+.featured-content h3 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  margin-bottom: 1rem;
+}
+.featured-content .coffee-card-notes {
+  font-size: 1.05rem;
+  color: rgba(250, 246, 241, 0.65);
+  margin-bottom: 0.8rem;
+}
+.featured-story {
+  color: rgba(250, 246, 241, 0.45);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+/* ========== GIFTS & SUBSCRIPTIONS ========== */
+.gifts {
+  background: var(--cream-deep);
+  position: relative;
+}
+.gifts .section-header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 5vw, 4rem);
+}
+.gifts h2 { color: var(--volcanic-dark); }
+.gifts .section-subtitle {
+  color: var(--stone);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 1rem auto 0;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 5vw, 5rem);
+}
+.gift-card {
+  background: var(--cream);
+  border: 1px solid rgba(196, 149, 106, 0.15);
+  border-radius: 12px;
+  padding: 2.2rem 2rem;
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+}
+.gift-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(60, 36, 21, 0.08);
+  border-color: rgba(196, 149, 106, 0.3);
+}
+.gift-card-price {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--golden-steam);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+.gift-card h3 {
+  color: var(--volcanic-dark);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+.gift-card ul {
+  list-style: none;
+  padding: 0;
+}
+.gift-card li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--stone);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.6;
+}
+.gift-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--golden-steam);
+}
+
+/* Subscriptions */
+.sub-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.sub-card {
+  background: var(--volcanic-dark);
+  border-radius: 12px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease;
+}
+.sub-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(60, 36, 21, 0.15);
+}
+.sub-card .story-label { color: var(--golden-steam); margin-bottom: 0.6rem; }
+.sub-card h3 {
+  color: var(--cream);
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+.sub-card p {
+  color: rgba(250, 246, 241, 0.6);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+.sub-price {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+.sub-price span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: rgba(250, 246, 241, 0.4);
+}
+
+/* ========== TESTIMONIALS ========== */
+.testimonials {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.testimonials .section-header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+.testimonials h2 { color: var(--volcanic-dark); }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.testi-card {
+  padding: 2rem;
+  border-radius: 12px;
+  background: var(--cream-deep);
+  border: 1px solid rgba(196, 149, 106, 0.1);
+  transition: all 0.4s var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+}
+.testi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(60, 36, 21, 0.06);
+}
+.testi-card.highlight {
+  background: var(--volcanic-dark);
+  border-color: transparent;
+}
+.testi-quote {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--kona-earth);
+  flex: 1;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-top: 1.5rem;
+}
+.testi-quote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.3rem;
+  left: 0;
+  font-size: 3.5rem;
+  color: var(--golden-steam);
+  opacity: 0.4;
+  line-height: 1;
+  font-style: normal;
+}
+.testi-card.highlight .testi-quote { color: rgba(250, 246, 241, 0.8); }
+.testi-card.highlight .testi-quote::before { opacity: 0.25; }
+.testi-author {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--volcanic-dark);
+}
+.testi-card.highlight .testi-author { color: var(--cream); }
+.testi-role {
+  font-size: 0.8rem;
+  color: var(--stone);
+  margin-top: 0.15rem;
+}
+.testi-card.highlight .testi-role { color: rgba(250, 246, 241, 0.4); }
+
+/* ========== WHOLESALE ========== */
+.wholesale {
+  background: var(--volcanic-dark);
+  position: relative;
+  overflow: hidden;
+}
+.wholesale::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(43, 95, 131, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(196, 149, 106, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.wholesale-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.wholesale-text .story-label { color: var(--golden-steam); }
+.wholesale-text h2 {
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.wholesale-text p {
+  color: rgba(250, 246, 241, 0.65);
+  margin-bottom: 1.2rem;
+  line-height: 1.8;
+}
+.wholesale-perks {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+}
+.wholesale-perks li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: rgba(250, 246, 241, 0.75);
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+.wholesale-perks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--golden-steam);
+}
+.wholesale-contact {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(196, 149, 106, 0.15);
+}
+.wholesale-contact p {
+  font-size: 0.9rem;
+  color: rgba(250, 246, 241, 0.4);
+}
+.wholesale-contact a {
+  color: var(--golden-steam);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.wholesale-contact a:hover { color: #d4a57a; }
+
+.wholesale-form {
+  background: rgba(250, 246, 241, 0.04);
+  border: 1px solid rgba(196, 149, 106, 0.12);
+  border-radius: 12px;
+  padding: clamp(2rem, 3vw, 3rem);
+}
+.wholesale-form h3 {
+  color: var(--cream);
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+.form-group {
+  margin-bottom: 1.2rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 241, 0.5);
+  margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: rgba(250, 246, 241, 0.06);
+  border: 1px solid rgba(196, 149, 106, 0.15);
+  border-radius: 6px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  outline: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(250, 246, 241, 0.25);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--golden-steam);
+  background: rgba(250, 246, 241, 0.08);
+}
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.form-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--golden-steam);
+  color: var(--volcanic-dark);
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.form-submit:hover {
+  background: #d4a57a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196, 149, 106, 0.25);
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--lava-rock);
+  padding: clamp(3rem, 6vw, 5rem) 0 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand svg { height: 50px; width: auto; margin-bottom: 1.2rem; }
+.footer-brand p {
+  color: rgba(250, 246, 241, 0.4);
+  font-size: 0.95rem;
+  max-width: 320px;
+  line-height: 1.7;
+}
+.footer-col h4 {
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.footer-col p,
+.footer-col a {
+  color: rgba(250, 246, 241, 0.4);
+  font-size: 0.95rem;
+  text-decoration: none;
+  line-height: 1.8;
+  display: block;
+  transition: color 0.3s ease;
+}
+.footer-col a:hover { color: var(--golden-steam); }
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(250, 246, 241, 0.06);
+  text-align: center;
+}
+.footer-bottom p {
+  color: rgba(250, 246, 241, 0.2);
+  font-size: 0.85rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .coffee-grid { grid-template-columns: repeat(2, 1fr); }
+  .coffee-card.featured { grid-template-columns: 1fr; }
+  .featured-image { min-height: 240px; }
+  .featured-content { padding: 2rem; }
+  .testi-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid .testi-card:last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(250, 246, 241, 0.98);
+    backdrop-filter: blur(12px);
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+    box-shadow: 0 10px 40px rgba(60, 36, 21, 0.1);
+  }
+  .mobile-toggle { display: block; }
+
+  .story-grid { grid-template-columns: 1fr; }
+  .story-image { max-height: 400px; }
+
+  .coffee-grid { grid-template-columns: 1fr; }
+  .coffee-card.featured { grid-template-columns: 1fr; }
+  .featured-image { min-height: 220px; }
+  .featured-content { padding: 2rem; }
+
+  .gift-grid { grid-template-columns: 1fr; }
+  .sub-row { grid-template-columns: 1fr; }
+
+  .testi-grid { grid-template-columns: 1fr; }
+  .testi-grid .testi-card:last-child { max-width: 100%; }
+
+  .wholesale-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+  .hero-logo svg { height: 60px; }
+}
+
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .btn { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="Kona Wave Coffee home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+        <g transform="translate(20, 15)">
+          <path d="M5 35 L15 85 Q17 90 25 90 L55 90 Q63 90 65 85 L75 35 Z" fill="#3C2415"/>
+          <ellipse cx="40" cy="35" rx="37" ry="8" fill="#5B3A29"/>
+          <path d="M25 25 Q30 15 25 5" stroke="#C4956A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M40 22 Q45 10 40 0" stroke="#C4956A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M55 25 Q60 15 55 5" stroke="#C4956A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M75 42 Q92 42 92 58 Q92 74 75 74" stroke="#3C2415" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M0 95 Q20 88 40 95 Q60 102 80 95" stroke="#2B5F83" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M5 102 Q25 95 45 102 Q65 109 85 102" stroke="#2B5F83" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round"/>
+        </g>
+        <text x="130" y="55" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="bold" fill="#3C2415" letter-spacing="1">KONA WAVE</text>
+        <text x="130" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#8B4513" letter-spacing="4">COFFEE COMPANY</text>
+        <text x="130" y="102" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#C4956A" letter-spacing="6">HOLUALOA, HAWAII</text>
+      </svg>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#coffees">Coffee</a></li>
+      <li><a href="#gifts">Gifts</a></li>
+      <li><a href="#voices">Reviews</a></li>
+      <li><a href="#wholesale" class="nav-cta">Wholesale</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+        <g transform="translate(20, 15)">
+          <path d="M5 35 L15 85 Q17 90 25 90 L55 90 Q63 90 65 85 L75 35 Z" fill="#FAF6F1"/>
+          <ellipse cx="40" cy="35" rx="37" ry="8" fill="rgba(250,246,241,0.7)"/>
+          <path d="M25 25 Q30 15 25 5" stroke="#C4956A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M40 22 Q45 10 40 0" stroke="#C4956A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M55 25 Q60 15 55 5" stroke="#C4956A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M75 42 Q92 42 92 58 Q92 74 75 74" stroke="#FAF6F1" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M0 95 Q20 88 40 95 Q60 102 80 95" stroke="#2B5F83" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M5 102 Q25 95 45 102 Q65 109 85 102" stroke="#2B5F83" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round"/>
+        </g>
+        <text x="130" y="55" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="bold" fill="#FAF6F1" letter-spacing="1">KONA WAVE</text>
+        <text x="130" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="rgba(250,246,241,0.6)" letter-spacing="4">COFFEE COMPANY</text>
+        <text x="130" y="102" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#C4956A" letter-spacing="6">HOLUALOA, HAWAII</text>
+      </svg>
+    </div>
+    <h1>Family-grown on the slopes of Hualalai</h1>
+    <div class="hero-tagline">Rooted in Kona</div>
+    <p>Single-estate coffee, small-batch roasted on our family farm in Holualoa, Hawaii. From our trees to your cup — never more than we can sell in two weeks.</p>
+    <div class="hero-ctas">
+      <a href="#coffees" class="btn btn-primary">Explore Our Coffee</a>
+      <a href="#story" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- ============ WAVE DIVIDER ============ -->
+<svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="#FAF6F1"/>
+</svg>
+
+<!-- ============ OUR STORY ============ -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-image reveal">
+        <img src="../../assets/images/nathan-dumlao-6VhPY27jdps-unsplash.jpg" alt="Coffee beans and the craft of roasting" loading="lazy">
+      </div>
+      <div class="story-text">
+        <span class="story-label reveal">Our Story</span>
+        <h2 class="reveal reveal-delay-1">Three generations of<br>Kona soil under our feet</h2>
+        <p class="reveal reveal-delay-2">The land we farm has been in Lani's family since the 1960s. Her grandfather &mdash; Tutu kane &mdash; grew coffee on these 12 acres in Holualoa, on the slopes of Hualalai at about 1,500 feet. When he passed, the farm went quiet. It sat there, overgrown, and it broke Lani's heart every time we drove past.</p>
+        <p class="reveal reveal-delay-3">In 2019, we quit our jobs &mdash; Kai in tech, Lani in teaching &mdash; and moved to the Big Island to bring the land back. Our families thought we were crazy. The first year was rough. But the neighbors helped us out. Aunty Rose came over every morning for three months and showed Lani how to tend the trees. That's the Hawaiian way.</p>
+        <p class="reveal reveal-delay-4">Today we farm the same volcanic soil, under the same macadamia nut trees Tutu kane planted, with the same morning sun and afternoon cloud cover &mdash; the "Kona cloud blanket" &mdash; that makes this place unlike anywhere else on earth. No pesticides, shade-grown, small-batch roasted on a 15kg Diedrich. We never roast more than we can sell in two weeks.</p>
+        <div class="story-highlight reveal reveal-delay-4">
+          <p>In 2024, we acquired a second plot in Honaunau &mdash; lower elevation, closer to the ocean, a completely different microclimate. The first harvest came in fall 2025, and it surprised everyone. Including us.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAVE DIVIDER ============ -->
+<svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,20 C240,60 480,0 720,40 C960,80 1200,10 1440,30 L1440,80 L0,80 Z" fill="#3C2415"/>
+</svg>
+
+<!-- ============ COFFEE ============ -->
+<section class="coffees" id="coffees">
+  <div class="container">
+    <div class="section-header">
+      <span class="story-label reveal">What We Grow</span>
+      <h2 class="reveal reveal-delay-1">Our Coffee</h2>
+      <p class="section-subtitle reveal reveal-delay-2">Every bag is 100% Kona, estate-grown, hand-picked, and roasted by us.</p>
+    </div>
+
+    <div class="coffee-grid">
+
+      <!-- HONAUNAU FEATURED -->
+      <div class="coffee-card featured reveal">
+        <div class="featured-image"></div>
+        <div class="featured-content">
+          <div class="featured-badge">First Harvest &middot; Limited Release</div>
+          <h3>Honaunau Single-Origin</h3>
+          <div class="coffee-card-notes">Tropical fruit, mango, passionfruit, honey sweetness, jasmine floral, clean bright finish</div>
+          <p class="featured-story">From our new plot in Honaunau &mdash; lower elevation, closer to the coast, more rainfall. Lani did the first cupping and the room went quiet. This coffee is unlike anything we've grown before.</p>
+          <div class="coffee-card-meta">
+            <span class="coffee-card-price">$48</span>
+            <span class="coffee-card-size">12oz &middot; Light Roast</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLASSIC -->
+      <div class="coffee-card reveal">
+        <div class="coffee-card-roast">Medium Roast &middot; Bestseller</div>
+        <h3>Kona Classic Blend</h3>
+        <div class="coffee-card-notes">Smooth, nutty, chocolate finish</div>
+        <div class="coffee-card-meta">
+          <span class="coffee-card-price">$34</span>
+          <span class="coffee-card-size">12oz</span>
+        </div>
+      </div>
+
+      <!-- DARK ROAST -->
+      <div class="coffee-card reveal reveal-delay-1">
+        <div class="coffee-card-roast">Dark Roast</div>
+        <h3>Kona Dark Roast</h3>
+        <div class="coffee-card-notes">Bold, smoky, low acid</div>
+        <div class="coffee-card-meta">
+          <span class="coffee-card-price">$34</span>
+          <span class="coffee-card-size">12oz</span>
+        </div>
+      </div>
+
+      <!-- HOLUALOA -->
+      <div class="coffee-card reveal reveal-delay-2">
+        <div class="coffee-card-roast">Light-Medium &middot; Single-Origin</div>
+        <h3>Holualoa Single-Origin</h3>
+        <div class="coffee-card-notes">Chocolate, brown sugar, stone fruit</div>
+        <div class="coffee-card-meta">
+          <span class="coffee-card-price">$42</span>
+          <span class="coffee-card-size">12oz</span>
+        </div>
+      </div>
+
+      <!-- PEABERRY -->
+      <div class="coffee-card reveal reveal-delay-3">
+        <div class="coffee-card-roast">Medium &middot; Rare</div>
+        <h3>Peaberry Reserve</h3>
+        <div class="coffee-card-notes">Intense sweetness, bright acidity, long finish</div>
+        <div class="coffee-card-meta">
+          <span class="coffee-card-price">$52</span>
+          <span class="coffee-card-size">12oz &middot; 5% of harvest</span>
+        </div>
+      </div>
+
+      <!-- DECAF -->
+      <div class="coffee-card reveal reveal-delay-4">
+        <div class="coffee-card-roast">Medium &middot; Swiss Water Process</div>
+        <h3>Kona Decaf</h3>
+        <div class="coffee-card-notes">All the flavor, none of the late nights</div>
+        <div class="coffee-card-meta">
+          <span class="coffee-card-price">$38</span>
+          <span class="coffee-card-size">12oz</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAVE DIVIDER ============ -->
+<svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,70 720,10 1080,50 C1260,30 1380,40 1440,20 L1440,80 L0,80 Z" fill="#F3EDE4"/>
+</svg>
+
+<!-- ============ GIFTS & SUBSCRIPTIONS ============ -->
+<section class="gifts" id="gifts">
+  <div class="container">
+    <div class="section-header">
+      <span class="story-label reveal">Share the Aloha</span>
+      <h2 class="reveal reveal-delay-1">Gift Sets</h2>
+      <p class="section-subtitle reveal reveal-delay-2">A taste of the Big Island, boxed up and ready to share.</p>
+    </div>
+
+    <div class="gift-grid">
+      <div class="gift-card reveal">
+        <div class="gift-card-price">$65</div>
+        <h3>The Aloha Box</h3>
+        <ul>
+          <li>Classic Blend 12oz</li>
+          <li>Hand-thrown ceramic mug</li>
+          <li>Kona Wave sticker pack</li>
+        </ul>
+      </div>
+      <div class="gift-card reveal reveal-delay-1">
+        <div class="gift-card-price">$89</div>
+        <h3>The Explorer Set</h3>
+        <ul>
+          <li>Holualoa Single-Origin 8oz</li>
+          <li>Honaunau Single-Origin 8oz</li>
+          <li>Classic Blend 8oz</li>
+        </ul>
+      </div>
+      <div class="gift-card reveal reveal-delay-2">
+        <div class="gift-card-price">$120</div>
+        <h3>The Big Island Collection</h3>
+        <ul>
+          <li>One of every coffee we make</li>
+          <li>All 12oz bags</li>
+          <li>Wooden gift box</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="story-label reveal">Never Run Out</span>
+      <h2 class="reveal reveal-delay-1">Subscriptions</h2>
+    </div>
+
+    <div class="sub-row">
+      <div class="sub-card reveal">
+        <div>
+          <span class="story-label">Monthly</span>
+          <h3>Classic Blend</h3>
+          <p>Our bestselling medium roast, delivered to your door every month. Fresh off the roaster, always.</p>
+        </div>
+        <div class="sub-price">$30 <span>/month</span></div>
+      </div>
+      <div class="sub-card reveal reveal-delay-1">
+        <div>
+          <span class="story-label">Monthly</span>
+          <h3>Roaster's Choice</h3>
+          <p>A rotating single-origin selection, chosen each month by Marcus and Lani. A new story in every bag.</p>
+        </div>
+        <div class="sub-price">$38 <span>/month</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAVE DIVIDER ============ -->
+<svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,50 C240,10 480,70 720,30 C960,0 1200,60 1440,40 L1440,80 L0,80 Z" fill="#FAF6F1"/>
+</svg>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="voices">
+  <div class="container">
+    <div class="section-header">
+      <span class="story-label reveal">From Our 'Ohana</span>
+      <h2 class="reveal reveal-delay-1">What People Are Saying</h2>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-quote">I've been ordering Kona Wave for six months now and I can't go back to anything else. The Holualoa Single-Origin is liquid gold. You can taste the care that goes into every batch.</div>
+        <div>
+          <div class="testi-author">Maria S.</div>
+          <div class="testi-role">Google Review</div>
+        </div>
+      </div>
+
+      <div class="testi-card highlight reveal reveal-delay-1">
+        <div class="testi-quote">We've gotten more comments about the coffee in the last month than in the previous year. The Kona Classic is exactly what a resort breakfast needs &mdash; smooth enough for everyone but interesting enough for the coffee nerds.</div>
+        <div>
+          <div class="testi-author">David Chen</div>
+          <div class="testi-role">Executive Chef, Mauna Lani Resort</div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">The Holualoa is UNREAL. I'm a home roaster and I can tell these beans were handled with love. The natural processing comes through so clean.</div>
+        <div>
+          <div class="testi-author">@coffee_ritual_portland</div>
+          <div class="testi-role">Instagram</div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-quote">Kona Wave consistently gets the highest guest satisfaction scores. The quality is remarkably consistent batch to batch, which is rare for small-batch roasters.</div>
+        <div>
+          <div class="testi-author">Lisa Park</div>
+          <div class="testi-role">Purchasing Manager, Four Seasons Hualalai</div>
+        </div>
+      </div>
+
+      <div class="testi-card highlight reveal reveal-delay-1">
+        <div class="testi-quote">This tastes like Hawaii smells. The flowers, the fruit, everything. How is this coffee?</div>
+        <div>
+          <div class="testi-author">Visitor from San Francisco</div>
+          <div class="testi-role">Farmers Market, on the Honaunau</div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">Ordered the Aloha Box as a Christmas gift for my dad. He called me the day it arrived to tell me it was the best coffee he's ever had. Now he's on the monthly subscription.</div>
+        <div>
+          <div class="testi-author">Jennifer T.</div>
+          <div class="testi-role">Google Review</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUNTY ROSE PULL QUOTE ============ -->
+<div style="background: var(--cream-deep); padding: clamp(3rem, 6vw, 5rem) 0;">
+  <div class="container" style="max-width: 700px; text-align: center;">
+    <div class="reveal">
+      <p style="font-family: var(--font-heading); font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--kona-earth); line-height: 1.7; margin-bottom: 1.5rem;">&ldquo;That new coffee from the Honaunau side is something special. Tutu kane would be so proud of you two.&rdquo;</p>
+      <p style="font-weight: 600; color: var(--volcanic-dark); font-size: 1rem;">Aunty Rose</p>
+      <p style="color: var(--stone); font-size: 0.9rem;">Our neighbor in Holualoa</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WAVE DIVIDER ============ -->
+<svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,40 C360,0 720,70 1080,30 C1260,15 1380,45 1440,50 L1440,80 L0,80 Z" fill="#3C2415"/>
+</svg>
+
+<!-- ============ WHOLESALE ============ -->
+<section class="wholesale" id="wholesale">
+  <div class="container">
+    <div class="wholesale-grid">
+      <div class="wholesale-text">
+        <span class="story-label reveal">For Restaurants, Hotels &amp; Cafes</span>
+        <h2 class="reveal reveal-delay-1">Serve Kona Wave<br>to Your Guests</h2>
+        <p class="reveal reveal-delay-2">We work with some of the Big Island's best restaurants and resorts. If you're looking for real Kona coffee &mdash; estate-grown, small-batch, consistently excellent &mdash; we'd love to talk.</p>
+
+        <ul class="wholesale-perks reveal reveal-delay-3">
+          <li>20&ndash;35% off retail pricing depending on volume</li>
+          <li>Free shipping on orders over $200</li>
+          <li>Dedicated account manager</li>
+          <li>Monthly auto-ship available</li>
+          <li>Free samples to get started</li>
+        </ul>
+
+        <div class="wholesale-contact reveal reveal-delay-4">
+          <p>Questions? Reach Tom directly:<br>
+          <a href="mailto:tom@konawavecoffee.com">tom@konawavecoffee.com</a> &middot; <a href="tel:8085550100">(808) 555-0100</a></p>
+        </div>
+      </div>
+
+      <div class="wholesale-form reveal reveal-delay-2">
+        <h3>Request Wholesale Info</h3>
+        <form onsubmit="return handleForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="w-name">Your Name</label>
+              <input type="text" id="w-name" name="name" placeholder="First and last" required>
+            </div>
+            <div class="form-group">
+              <label for="w-business">Business Name</label>
+              <input type="text" id="w-business" name="business" placeholder="Restaurant, hotel, cafe..." required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="w-email">Email</label>
+              <input type="email" id="w-email" name="email" placeholder="you@business.com" required>
+            </div>
+            <div class="form-group">
+              <label for="w-phone">Phone</label>
+              <input type="tel" id="w-phone" name="phone" placeholder="(808) 555-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="w-message">Tell Us About Your Needs</label>
+            <textarea id="w-message" name="message" placeholder="Monthly volume, types of coffee you're interested in, anything else we should know..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+          <g transform="translate(20, 15)">
+            <path d="M5 35 L15 85 Q17 90 25 90 L55 90 Q63 90 65 85 L75 35 Z" fill="rgba(250,246,241,0.15)"/>
+            <ellipse cx="40" cy="35" rx="37" ry="8" fill="rgba(250,246,241,0.1)"/>
+            <path d="M25 25 Q30 15 25 5" stroke="rgba(196,149,106,0.3)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M40 22 Q45 10 40 0" stroke="rgba(196,149,106,0.3)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M55 25 Q60 15 55 5" stroke="rgba(196,149,106,0.3)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M75 42 Q92 42 92 58 Q92 74 75 74" stroke="rgba(250,246,241,0.15)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M0 95 Q20 88 40 95 Q60 102 80 95" stroke="rgba(43,95,131,0.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M5 102 Q25 95 45 102 Q65 109 85 102" stroke="rgba(43,95,131,0.2)" stroke-width="2" fill="none"/>
+          </g>
+          <text x="130" y="55" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="bold" fill="rgba(250,246,241,0.25)" letter-spacing="1">KONA WAVE</text>
+          <text x="130" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="rgba(250,246,241,0.12)" letter-spacing="4">COFFEE COMPANY</text>
+          <text x="130" y="102" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="rgba(196,149,106,0.2)" letter-spacing="6">HOLUALOA, HAWAII</text>
+        </svg>
+        <p>Family-owned, single-estate coffee from the slopes of Hualalai. Holualoa, Hawaii.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>Ali'i Drive Farmers Market<br>Kailua-Kona<br>Every Saturday morning</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <a href="mailto:kai@konawavecoffee.com">kai@konawavecoffee.com</a>
+        <a href="tel:8085550100">(808) 555-0100</a>
+        <p style="margin-top: 0.8rem;">Wholesale:<br><a href="mailto:tom@konawavecoffee.com">tom@konawavecoffee.com</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Kona Wave Coffee Company. Holualoa, Hawaii.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// Navigation scroll effect
+const nav = document.getElementById('nav');
+const handleScroll = () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+};
+window.addEventListener('scroll', handleScroll, { passive: true });
+
+// Hero loaded animation
+window.addEventListener('load', () => {
+  document.querySelector('.hero').classList.add('loaded');
+});
+
+// Mobile toggle
+const mobileToggle = document.getElementById('mobile-toggle');
+const navLinks = document.getElementById('nav-links');
+mobileToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Close mobile menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('active'));
+});
+
+// Scroll reveal with IntersectionObserver
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      const offset = nav.offsetHeight + 20;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// Form handler (placeholder)
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Mahalo! We\'ll be in touch.';
+  btn.style.background = '#2B5F83';
+  btn.style.color = '#FAF6F1';
+  btn.disabled = true;
+  return false;
+}
+</script>
+
+</body>
+</html>

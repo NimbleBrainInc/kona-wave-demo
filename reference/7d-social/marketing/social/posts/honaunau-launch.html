@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kona Wave Coffee — Honaunau Launch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background: #3C2415;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    background: url('../../../assets/images/nathan-dumlao-zUNs99PGDg0-unsplash.jpg') center/cover;
+    filter: brightness(0.55);
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(60, 36, 21, 0.3) 0%,
+      rgba(60, 36, 21, 0.1) 40%,
+      rgba(60, 36, 21, 0.7) 70%,
+      rgba(60, 36, 21, 0.95) 100%
+    );
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    color: #fff;
+    z-index: 2;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .logo {
+    width: 200px;
+    opacity: 0.9;
+  }
+
+  .badge {
+    background: #B5451B;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 4px;
+  }
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .origin {
+    font-size: 16px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #C4956A;
+    font-weight: 500;
+  }
+
+  .tasting-notes {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .note {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .details {
+    display: flex;
+    gap: 40px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+  }
+
+  .details span {
+    color: #C4956A;
+    font-weight: 500;
+  }
+
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #C4956A;
+    letter-spacing: 1px;
+    text-align: right;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="photo"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="top-bar">
+      <img src="../../../assets/logo.svg" alt="Kona Wave Coffee" class="logo">
+      <div class="badge">New Release</div>
+    </div>
+    <div class="main-content">
+      <div class="origin">First Harvest — Honaunau Plot, 900ft</div>
+      <div class="product-name">Honaunau<br>Single-Origin</div>
+      <div class="tasting-notes">
+        <span class="note">Tropical Fruit</span>
+        <span class="note">Honey Sweetness</span>
+        <span class="note">Jasmine Florals</span>
+        <span class="note">Bright Finish</span>
+      </div>
+      <div class="details">
+        <div><span>Roast:</span> Light</div>
+        <div><span>Limited:</span> 200 lbs first harvest</div>
+        <div><span>8oz:</span> $32 &nbsp;|&nbsp; <span>12oz:</span> $48</div>
+      </div>
+      <div class="tagline">Farm to cup, no shortcuts.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

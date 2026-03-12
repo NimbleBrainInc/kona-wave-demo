@@ -1,0 +1,78 @@
+Kona Wave Coffee - about us page notes (draft)
+================================================
+
+ok so lani said I should just write this out like I'm talking to someone and
+we can clean it up later for the website. here goes.
+
+We started Kona Wave in 2019 but really the story goes back way further than
+that. The land we farm — our 12 acres up in Holualoa — that was Lani's
+grandfather's land. Tutu kane (that's grandfather in Hawaiian) grew coffee
+there starting in the 1960s. When he passed, the family kept the land but
+nobody was farming it. It was just sitting there, overgrown, and honestly it
+broke Lani's heart every time we drove past it.
+
+I was working in tech in Honolulu — software dev, good salary, the whole thing.
+Lani was teaching at the elementary school in Kailua-Kona. We kept talking about
+"what if we just did it" and one day we actually did it. Quit our jobs, moved
+to the Big Island, cleared the land. Our families thought we were crazy lol.
+
+The first year was ROUGH. We didn't know what we were doing. But the neighbors
+— the other coffee farmers up mauka (uphill, toward the mountain) — they helped
+us out. That's the Hawaiian way. 'Ohana isn't just family, it's community. Aunty
+Rose next door literally came over every morning for the first 3 months and
+showed Lani how to tend the trees.
+
+What makes Kona coffee special — and this is important for the website — is the
+geography. We're on the slopes of Hualalai at about 1,500 feet elevation. The
+volcanic soil is incredibly mineral-rich (like, you can't replicate this anywhere
+else in the world). We get morning sun and afternoon cloud cover — the "Kona
+cloud blanket" — which is perfect for coffee. Plus the drainage from the
+volcanic rock means the roots never sit in water.
+
+Our philosophy: small batch, always. We roast in a 15kg Diedrich, and we never
+roast more than we can sell in 2 weeks. Freshness is everything. Every lot is
+different — even from the same trees, season to season. We taste every batch.
+Lani has an incredible palate, she can pick up things I can't.
+
+We believe in 'aina — love of the land. We're not just growing coffee, we're
+taking care of this place. No pesticides, shade-grown under the mac nut trees
+(Tutu kane planted those too). The land gives us something incredible and we
+try to give back.
+
+Our team is 8 people now:
+- Me (Kai) - operations, roasting, wholesale
+- Lani - farm management, quality control, brand
+- Marcus - head roaster (trained under me, he's amazing)
+- Jake and Malia - farm crew
+- Keoni - packing and shipping
+- TODO: ask Lani about this part — who handles the market booth? I think it's
+  rotating now?
+- Sarah - customer service + social media
+
+What else for the about page...
+- mention the farmers market (Saturdays at Ali'i Drive)
+- our sustainability practices?
+- the new Honaunau plot (just acquired, first harvest coming)
+- awards?? did we win that thing at the Kona Coffee Festival? Lani knows
+
+values we should mention:
+- transparency
+- sustainability
+- connection to the land
+- Hawaiian culture and values
+- quality over quantity
+- aloha spirit in everything
+
+I feel like the about page should end with something about how every cup
+connects you to this specific place — these slopes, this soil, this family.
+"When you drink Kona Wave, you're tasting a place." something like that?
+
+contact info for the website:
+- email: kai@konawavecoffee.com
+- phone: (808) 555-0100
+- market: Saturdays at Ali'i Drive farmers market
+- address: we don't really have a storefront... just the farm. do we put the farm address?
+
+TODO: get better photos of the farm
+TODO: ask Lani for the story about Tutu kane's original trees
+TODO: do we want to mention the specific elevation and rainfall numbers?

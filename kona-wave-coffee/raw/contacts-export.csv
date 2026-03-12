@@ -1,0 +1,47 @@
+Name,Company,Type,email,Phone,Last Order,Total Revenue,notes,Status
+Mike Thompson,Kohala Bistro,Wholesale,mike@kohalabistro.com,(808) 555-0102,2025-12-10,$8200,great relationship - went quiet after holidays,Active
+Napua Kealani,Huggo's on the Rocks,wholesale,napua@huggos.com,808-555-0134,2025-12-20,$6800,loves our dark roast for after-dinner service,active
+David Chen,Mauna Lani Resort,Wholesale,dchen@maunalani.com,(808) 555-0156,2025-11-10,$12400,executive chef - huge account,Active
+Lisa Park,Four Seasons Hualalai,wholesale,lpark@fourseasons.com,808-555-0178,2025-12-28,$15200,purchasing manager - our biggest wholesale,Active
+Robert Kealoha,Daylight Mind Coffee,Wholesale,robert@daylightmind.com,(808) 555-0189,2026-01-05,$5100,featured us as guest roaster,active
+Sam Watanabe,Island Lava Java,Wholesale,sam@islandlavajava.com,808.555.0201,2025-11-15,$6900,good account - hasn't reordered since fall,Active
+Tina Kamaka,Hilo Bay Cafe,wholesale,tina@hilobaycafe.com,808-555-0215,2025-11-20,$5400,ordered once - need to follow up,
+Derek Fujimoto,Kona Brewing Co,Wholesale,derek@konabrewingco.com,(808) 555-0223,2025-12-01,$4200,"wants dark roast for coffee stout collab, cool project",Active
+Alana Medeiros,"Ocean's Edge, Waikoloa",wholesale,alana@oceansedge.com,808-555-0238,2025-12-05,$7100,was a monthly order - stopped suddenly,active
+Jenny Huang,The Coffee Shack,Wholesale,jenny@coffeeshack.com,(808) 555-0245,2025-11-30,$3800,small but consistent,Active
+Pono Nakamura,Merriman's Waimea,wholesale,pono@merrimans.com,N/A,2025-10-15,$4600,,Active
+Brian O'Connell,Sheraton Kona,Wholesale,boconnell@sheratonkona.com,808-555-0267,2025-12-15,$9800,big hotel account - went dark after holiday staff change,active
+Rachel Suzuki,"Kona Coffee & Tea, LLC",wholesale,rachel@konacoffeetea.com,(808) 555-0278,2025-12-18,$2100,new account - just started,Active
+Marcus Ikaika,Lava Lava Beach Club,Wholesale,marcus@lavalava.com,808-555-0289,2025-11-25,$3400,casual dining - good volume potential,active
+Kai Jr. (joke),Kona Wave Coffee,internal,-,-,-,-,that's us lol - delete this,
+Maria Santos,,Retail,maria.santos.home@gmail.com,-,2026-01-05,$420,monthly subscriber - Classic,active
+David & Ruth Goldberg,,retail,dgoldberg22@yahoo.com,-,2026-01-12,$380,Roaster's Choice subscription,active
+Emily Watson,,Retail,emwatson.pdx@gmail.com,-,2025-12-28,$290,Portland - orders every 6 weeks,Active
+James Okamoto,,retail,jokamoto808@gmail.com,-,2026-01-20,$560,local regular - picks up at market,active
+Sarah Chen,,Retail,sarah.chen.sf@outlook.com,-,2025-12-15,$340,sent as gifts a lot,Active
+Kevin Murphy,,retail,kmurphy@protonmail.com,-,2025-11-02,$180,ordered twice - Peaberry fan,
+Linda Pacheco,,Retail,lpacheco.hi@gmail.com,-,2026-01-08,$490,Kailua-Kona local - market regular,active
+Tom Reyes,Kona Wave Coffee,internal,tom@konawavecoffee.com,808-555-0301,-,-,our sales guy,Active
+Michael and Karen Brown,,retail,mkbrown.travels@gmail.com,-,2025-10-20,$210,visited farm - ordered online after,Active
+Rebecca Liu,,Retail,rliu.seattle@gmail.com,-,2026-01-15,$310,Holualoa SO fan,active
+Tyler Dunn,,retail,tylerdunn88@gmail.com,N/A,2025-09-12,$95,one order - didn't come back,
+Aiko Tanaka,,Retail,aiko.t.hawaii@gmail.com,-,2026-02-01,$620,our most loyal retail customer!!,active
+Margaret Wilson,Wilson & Associates,Corporate,mwilson@wilsonassoc.com,(212) 555-0312,2025-12-10,$2800,NY law firm - holiday gifting,Active
+Steven Park,Deloitte Honolulu,Corporate,spark@deloitte.com,808-555-0323,2025-12-15,$3400,annual holiday client gifts,active
+Christine Yamamoto,Bank of Hawaii,corporate,cyamamoto@boh.com,(808) 555-0334,2025-12-18,$4100,employee appreciation gifts - 3rd year running,Active
+Richard Torres,Salesforce,Corporate,rtorres@salesforce.com,(415) 555-0345,2025-12-12,$5200,team gifts + office coffee,active
+Amanda Choi,Hawaii Pacific Health,corporate,achoi@hawaiipachealth.org,808-555-0356,2025-12-05,$1800,first year - doctor appreciation gifts,Active
+Peter Lindgren,Google Honolulu,Corporate,plindgren@google.com,N/A,2025-11-20,$2200,new office - exploring local suppliers,
+Amy Nakashima,Hawaiian Airlines,corporate,anakashima@hawaiianair.com,(808) 555-0378,2025-11-30,$3600,executive lounge coffee - contract expired?,Active
+Jeff Burke,,Lead,jeff.burke.chi@gmail.com,(312) 555-0389,N/A,-,inquired about wholesale for his Chicago cafe,
+Samantha Reed,Hilton Waikoloa,Lead,sreed@hiltonwaikoloa.com,808-555-0390,-,-,met at trade show - wants samples,
+Carlos Gutierrez,Andaz Maui,lead,cgutierrez@andazmaui.com,-,-,N/A,email inquiry about Maui wholesale delivery,
+Nina Volkov,"Erewhon, LA",Lead,nvolkov@erewhon.com,(310) 555-0401,-,-,called about carrying our products - HUGE if real,
+Laura Kim,Kona Coffee Festival,Partner,lkim@konacoffeefest.org,(808) 555-0412,N/A,-,festival coordinator - we're a vendor,Active
+Brandon Higa,Hawaii Tourism Authority,partner,bhiga@gohawaii.com,808-555-0423,-,-,tourism partnership - featured farm tours,active
+Jessica Santos,@island.foodie.life,Partner,jessica@islandfoodielife.com,-,-,N/A,food blogger - did a great review of us,Active
+Mark Taniguchi,Big Island Visitors Bureau,partner,mtaniguchi@bigisland.org,(808) 555-0445,-,-,visitor guide listing,active
+Patricia Morales,Kona Morning News,Press,pmorales@konamorning.com,808-555-0456,-,-,did a feature on us last year,Active
+Ryan Akana,Hawaii Business Magazine,press,rakana@hawaiibusiness.com,-,-,-,wants to do a profile piece,
+Catherine Ng,Specialty Coffee Expo,Trade,cng@coffeeexpo.org,(503) 555-0478,-,-,exhibitor contact,Active
+Daniel Park,SCA Hawaii Chapter,trade,dpark@sca.coffee,808-555-0489,-,N/A,specialty coffee association - local chapter,

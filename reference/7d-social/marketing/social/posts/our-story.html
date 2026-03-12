@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kona Wave Coffee — Our Story</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background: #3C2415;
+  }
+
+  .photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    background: url('../../../assets/images/clay-banks-_wkd7XBRfU4-unsplash.jpg') center/cover;
+    filter: brightness(0.6) saturate(1.1);
+  }
+
+  .photo-fade {
+    position: absolute;
+    top: 35%;
+    left: 0;
+    right: 0;
+    height: 25%;
+    background: linear-gradient(to bottom, transparent, #3C2415);
+    z-index: 1;
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 60px 60px 0;
+  }
+
+  .logo {
+    width: 180px;
+    opacity: 0.9;
+  }
+
+  .est {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #C4956A;
+    font-weight: 500;
+  }
+
+  .story-content {
+    margin-top: auto;
+    padding: 0 80px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+  }
+
+  .timeline {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .era {
+    flex: 1;
+    padding: 20px 24px;
+    border-left: 2px solid #B5451B;
+  }
+
+  .era:first-child {
+    border-left: 2px solid #C4956A;
+  }
+
+  .era-year {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #C4956A;
+    margin-bottom: 8px;
+  }
+
+  .era-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #C4956A;
+    letter-spacing: 1px;
+  }
+
+  .team {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="photo"></div>
+  <div class="photo-fade"></div>
+  <div class="content">
+    <div class="top-bar">
+      <img src="../../../assets/logo.svg" alt="Kona Wave Coffee" class="logo">
+      <div class="est">Est. 2019</div>
+    </div>
+    <div class="story-content">
+      <div class="headline">Three generations<br>of volcanic soil.</div>
+      <div class="timeline">
+        <div class="era">
+          <div class="era-year">1960s</div>
+          <div class="era-text">Tutu kane plants twelve acres of coffee and macadamia on the slopes of Hualalai.</div>
+        </div>
+        <div class="era">
+          <div class="era-year">2019</div>
+          <div class="era-text">Kai and Lani quit their jobs, clear the overgrown groves, and start roasting.</div>
+        </div>
+        <div class="era">
+          <div class="era-year">2025</div>
+          <div class="era-text">First harvest from Honaunau. A team of eight. Still farmers first.</div>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <div class="tagline">Farm to cup, no shortcuts.</div>
+        <div class="team">Kai & Lani Nakamura &nbsp;·&nbsp; Holualoa, Hawaii</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

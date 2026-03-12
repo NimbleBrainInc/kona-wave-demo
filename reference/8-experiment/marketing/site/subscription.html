@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Kona Wave Monthly — A Different Origin Every Month</title>
+  <style>
+    :root {
+      --volcanic-earth: #3C2415;
+      --kona-red: #B5451B;
+      --ocean-blue: #2B5F83;
+      --roasted-umber: #8B4513;
+      --coffee-cream: #F5F0E8;
+      --grove-green: #4A6741;
+      --lava-rock: #2D2D2D;
+      --mist: #E8E3DA;
+      --sand: #C4956A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--coffee-cream);
+      color: var(--lava-rock);
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: var(--volcanic-earth);
+      color: var(--coffee-cream);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.2rem;
+      color: var(--sand);
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .hero p {
+      max-width: 550px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: var(--volcanic-earth);
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 50px;
+      height: 3px;
+      background: var(--kona-red);
+      margin-bottom: 2rem;
+    }
+
+    /* ── How It Works ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--kona-red);
+      color: var(--coffee-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .step h3 {
+      color: var(--volcanic-earth);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      font-size: 0.95rem;
+      color: var(--roasted-umber);
+    }
+
+    /* ── Pricing ── */
+    .pricing-section {
+      background: var(--mist);
+      max-width: none;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 2rem auto;
+    }
+
+    .pricing-card {
+      background: var(--coffee-cream);
+      padding: 2.5rem 1.5rem;
+      border: 1px solid var(--mist);
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--kona-red);
+      transform: scale(1.05);
+    }
+
+    .pricing-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--kona-red);
+      color: var(--coffee-cream);
+      font-family: system-ui, sans-serif;
+      font-size: 0.7rem;
+      padding: 0.25rem 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .pricing-card .plan-name {
+      font-family: system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.8rem;
+      color: var(--sand);
+      margin-bottom: 1rem;
+    }
+
+    .pricing-card .price {
+      font-size: 2.5rem;
+      color: var(--volcanic-earth);
+      font-weight: 700;
+    }
+
+    .pricing-card .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--sand);
+    }
+
+    .pricing-card .savings {
+      color: var(--grove-green);
+      font-size: 0.9rem;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .pricing-card .details {
+      font-size: 0.85rem;
+      color: var(--roasted-umber);
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--kona-red);
+      color: var(--coffee-cream);
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      transition: background 0.2s;
+    }
+
+    .cta-button:hover { background: var(--volcanic-earth); }
+
+    /* ── What's Inside ── */
+    .whats-inside {
+      border: 1px solid var(--mist);
+      background: white;
+      padding: 2.5rem;
+      margin: 2rem 0;
+    }
+
+    .whats-inside ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .whats-inside li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--mist);
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .whats-inside li:last-child { border-bottom: none; }
+
+    .whats-inside li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--kona-red);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--volcanic-earth);
+      color: var(--sand);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    footer .ft {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      color: var(--coffee-cream);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 300px; }
+      .pricing-card.featured { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>The Kona Wave Monthly</h1>
+    <p class="tagline">A different origin. Every month. From our farm to your door.</p>
+    <p>
+      Experience Kona coffee the way we do — one harvest at a time. Each month,
+      we send you a single-origin selection with the story behind every bean.
+    </p>
+  </header>
+
+  <section>
+    <h2>How It Works</h2>
+    <div class="divider"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>We Roast</h3>
+        <p>Each month, we select a single-origin lot and roast it within days of shipping.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>We Ship</h3>
+        <p>Your box ships the first week of each month. Free shipping, always.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>You Taste</h3>
+        <p>Brew, read the tasting notes, and discover what makes each harvest unique.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's in the Box</h2>
+    <div class="divider"></div>
+    <div class="whats-inside">
+      <ul>
+        <li><strong>12oz bag</strong> of a curated single-origin Kona coffee</li>
+        <li><strong>Tasting notes card</strong> with the story of this month's selection</li>
+        <li><strong>Personalized label</strong> — roasted for you, by name</li>
+        <li><strong>Farm surprise</strong> — a little something from Holualoa (stickers, postcards, dried mac nuts)</li>
+        <li><strong>Subscriber exclusives</strong> — access to limited releases before anyone else</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pricing-section">
+    <h2>Choose Your Plan</h2>
+    <div class="divider" style="margin: 1rem auto 2rem;"></div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="plan-name">Monthly</div>
+        <div class="price">$44 <span>/mo</span></div>
+        <div class="savings">No commitment</div>
+        <p class="details">Cancel anytime. Pause anytime. No questions asked.</p>
+        <a href="#" class="cta-button">Subscribe</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="plan-name">6 Months</div>
+        <div class="price">$39 <span>/mo</span></div>
+        <div class="savings">Save 15%</div>
+        <p class="details">$234 upfront. Six months of discovery, locked in.</p>
+        <a href="#" class="cta-button">Subscribe</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="plan-name">12 Months</div>
+        <div class="price">$36 <span>/mo</span></div>
+        <div class="savings">Save 22%</div>
+        <p class="details">$432 upfront. A full year of Kona, every harvest.</p>
+        <a href="#" class="cta-button">Subscribe</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p class="ft">Rooted in Kona.</p>
+    <p>Kona Wave Coffee &middot; Holualoa, Hawaii</p>
+  </footer>
+
+</body>
+</html>
