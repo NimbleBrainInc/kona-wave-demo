@@ -59,8 +59,6 @@ Be fast — create the files, skip explanations.
 ```
 Which wholesale accounts are stale? Cross-reference with our product catalog —
 we just launched the Honaunau Single-Origin. Who should I reach out to first?
-
-Be fast — create the files, skip explanations.
 ```
 
 ---
